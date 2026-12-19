@@ -2,74 +2,176 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Ігровий портал</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAME//ZONE — ігровий портал</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #18212f;
-            color: white;
             margin: 0;
+            background: #101012;
+            color: #eeeeee;
+            font-family: "Courier New", monospace;
         }
+
         header {
-            background: #293b55;
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 22px 30px;
+            background: #1a1a1d;
+            border-bottom: 2px solid #c5fa45;
+        }
+
+        .logo {
+            color: #c5fa45;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 190px 1fr;
+            min-height: 75vh;
+        }
+
+        aside {
+            background: #19191c;
+            padding: 25px 15px;
+        }
+
+        aside a {
+            display: block;
+            padding: 15px 5px;
+            color: #bbbbbb;
+            text-decoration: none;
+        }
+
+        aside a:hover {
+            color: #c5fa45;
+        }
+
+        main {
+            padding: 40px;
+        }
+
+        .status {
+            color: #c5fa45;
+            font-size: 13px;
+        }
+
+        h1 {
+            margin: 20px 0;
+            font-size: clamp(35px, 7vw, 80px);
+        }
+
+        .blocks {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .panel {
             padding: 25px;
+            background: #242429;
+            border: 1px solid #3d3d42;
         }
-        section {
-            background: #263347;
-            margin: 20px;
+
+        .featured {
+            grid-column: 1 / -1;
+            background: #c5fa45;
+            color: #101012;
+        }
+
+        .panel p {
+            line-height: 1.6;
+        }
+
+        .extra {
+            margin-top: 20px;
             padding: 20px;
-            border-radius: 10px;
+            border: 1px dashed #c5fa45;
         }
-        h2 {
-            color: #72d8ff;
+
+        .catalog-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 25px;
+            background: #c5fa45;
+            color: #101012;
+            font-weight: bold;
+            text-decoration: none;
         }
-        a {
-            color: #72d8ff;
-        }
+
         footer {
+            padding: 25px;
+            border-top: 1px solid #333333;
+            color: #999999;
             text-align: center;
-            padding: 20px;
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            aside {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            .blocks {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-
     <header>
-        <h1>Gaming Portal</h1>
-        <p>Світ комп'ютерних ігор</p>
+        <div class="logo">GAME//ZONE</div>
+        <small>PLAYER 01</small>
     </header>
 
-    <section>
-        <h2>Про портал</h2>
-        <p>Наш сайт знайомить користувачів
-        із комп'ютерними іграми та ігровою
-        індустрією.</p>
-    </section>
+    <div class="layout">
+        <aside>
+            <a href="index.html">▸ ГОЛОВНА</a>
+            <a href="#popular">ПОПУЛЯРНЕ</a>
+            <a href="#genres">ЖАНРИ</a>
+            <a href="#news">НОВИНИ</a>
+        </aside>
 
-    <section>
-        <h2>Популярні ігри</h2>
-        <p>Minecraft, GTA V, Counter-Strike 2.</p>
-    </section>
+        <main>
+            <span class="status">● SYSTEM ONLINE</span>
+            <h1>NEXT LEVEL.</h1>
+            <p>Твій інформаційний портал у світ відеоігор.</p>
 
-    <section>
-        <h2>Ігрові жанри</h2>
-        <p>Стратегії, шутери, симулятори,
-        пригодницькі та рольові ігри.</p>
-    </section>
+            <div class="blocks">
+                <section class="panel featured" id="popular">
+                    <h2>01 / ПОПУЛЯРНІ ІГРИ</h2>
+                    <p>Досліджуй цікаві ігрові світи та знаходь нові пригоди.</p>
+                </section>
 
-<section>
-    <h2>Поради для гравців</h2>
-    <p>Обирайте ігри відповідно до своїх
-    інтересів, робіть перерви та стежте
-    за оновленнями улюблених ігор.</p>
-</section>
+                <section class="panel" id="genres">
+                    <h2>02 / ЖАНРИ</h2>
+                    <p>Рольові ігри, стратегії, симулятори та пригоди.</p>
+                </section>
 
-    <footer>
-        <p>Студент: Приходько Максим</p>
-        <p>Група: КМП-23-2/9</p>
-        <p>Варіант №21</p>
-    </footer>
+                <section class="panel" id="news">
+                    <h2>03 / НОВИНИ</h2>
+                    <p>Оновлення ігор, нові релізи та події кіберспорту.</p>
+                </section>
+            </div>
+        </main>
+    </div>
 
+    <footer>САЙ // КМП-23-2/9 // VARIANT 21</footer>
 </body>
 </html>
